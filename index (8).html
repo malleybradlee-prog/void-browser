@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Download VOID Browser for Windows or try the Android preview on Samsung Galaxy and other Android devices.">
+  <title>VOID Browser — Make the web yours</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;--bg:#0b0b0d;--text:#f5f5f7;--muted:#b4b4be;--rule:#2b2b30;--panel:#151518;--green:#89e6af}
+    @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn{transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-underline-offset:4px}
+    a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:5px}
+    header,main,footer{width:min(1120px,100%);margin:auto;padding:0 24px}
+    header{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule)}
+    nav,.buttons,.platform,.bar,.badges{display:flex;align-items:center}
+    nav{gap:26px;font-size:14px}
+    nav a{text-decoration:none;color:var(--muted)}
+    nav a:hover{color:white}
+    .logo{font-size:18px;font-weight:900;letter-spacing:6px;text-decoration:none}
+    .hero{text-align:center;padding:64px 0 42px}
+    h1,h2,h3,p,figure{margin:0}
+    h1{font-size:clamp(52px,8vw,98px);line-height:1.01;letter-spacing:-.068em;margin:20px 0}
+    h2{font-size:clamp(29px,4vw,39px);line-height:1.15;letter-spacing:-.045em;margin-bottom:26px}
+    h3{font-size:19px;line-height:1.35;letter-spacing:-.025em}
+    p,li,small,footer,figcaption{color:var(--muted)}
+    .hero p{font-size:clamp(15px,1.8vw,18px);max-width:580px;margin:auto;text-wrap:balance}
+    .tag,.available{font-size:12px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+    .tag{color:#bebec7}
+    .buttons{justify-content:center;gap:14px;flex-wrap:wrap;margin:30px auto 0}
+    .btn{min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 22px;background:#f4f4f5;color:#111114;text-decoration:none;font-weight:680;border:1px solid transparent;border-radius:12px;line-height:1.28}
+    .btn svg{flex:none;width:21px;height:21px;fill:currentColor}
+    .btn:hover{background:#dddde4}
+    .android{color:var(--text);background:#1a1a1e;border-color:#47474f}
+    .android svg{color:var(--green)}
+    .android:hover{background:#28282d}
+    .hero small{display:block;margin-top:14px;font-size:13px}
+    figure{max-width:900px;margin:auto;text-align:center}
+    .preview{border:1px solid #39393f;border-radius:18px;overflow:hidden;box-shadow:0 30px 85px #0007}
+    .bar{padding:12px 18px;gap:15px;background:#1c1c20;color:#bebec7}
+    .bar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    .address{flex:1;text-align:left;background:#111114;padding:7px 14px;border-radius:9px;color:#a5a5ae;font-size:13px}
+    .screen{min-height:315px;background:radial-gradient(ellipse at 25% 10%,#51476a,transparent 63%),linear-gradient(138deg,#111114,#282635 53%,#111114);display:flex;align-items:center;justify-content:center;flex-direction:column;padding:34px 20px}
+    .clock{font-size:clamp(52px,7vw,76px);font-weight:350;letter-spacing:-.055em;line-height:1.12;font-variant-numeric:tabular-nums}
+    #date{font-size:14px;margin:5px 0 26px;color:#e2dfec}
+    .search{width:min(100%,470px);display:flex;justify-content:space-between;align-items:center;text-align:left;border:1px solid #ffffff38;border-radius:15px;background:#18181fbb;color:#d3d3db;font-size:14px;padding:10px 12px 10px 20px}
+    .search span{display:grid;place-items:center;width:32px;height:32px;color:#151329;background:#c0b2ff;font-size:19px;border-radius:50%}
+    figcaption{margin-top:12px;font-size:12px}
+    section{margin:76px 0;scroll-margin-top:32px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .platforms{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile{min-width:0;padding:24px;border:1px solid var(--rule);border-radius:16px;background:var(--panel)}
+    .tile p{margin-top:8px;font-size:15px}
+    .platform{flex-direction:column;align-items:stretch}
+    .platform h3{font-size:24px}
+    .available{align-self:flex-start;margin-bottom:12px;color:var(--green);font-size:11px}
+    .platform p{margin-bottom:20px}
+    .platform .btn{margin-top:auto}
+    .platform small{margin-top:14px;line-height:1.55}
+    .note{font-size:14px;margin-top:15px}
+    .install{margin:42px 0 0}
+    .install h3{font-size:21px}
+    ol{margin:14px 0 0;padding-left:21px;font-size:15px}
+    li{margin:6px 0}
+    li::marker{color:#f0eff5}
+    b{font-weight:620;color:#f0eff5}
+    details{border-top:1px solid var(--rule);margin-top:18px;padding-top:15px;font-size:14px}
+    summary{cursor:pointer;color:#e2e2e7}
+    details p{color:var(--muted);margin:12px 0;font-size:13px}
+    code{display:block;font-size:13px;color:#dedee6;overflow-wrap:anywhere;user-select:all}
+    .release{display:grid;grid-template-columns:190px 1fr;gap:26px;padding:20px 0;border-top:1px solid var(--rule)}
+    .release p{font-size:15px}
+    footer{border-top:1px solid var(--rule);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:25px 38px}
+    @media(max-width:820px){.grid:not(.platforms){grid-template-columns:repeat(2,minmax(0,1fr))}.tile{padding:20px}.btn{font-size:15px;padding-inline:14px}}
+    @media(max-width:660px){
+      header,main,footer{padding-inline:18px}header{height:64px}.logo{font-size:16px;letter-spacing:4px}
+      nav{gap:14px;font-size:13px}.hero{padding:45px 0 34px}
+      .buttons{flex-direction:column;gap:10px;max-width:355px;margin-top:24px}.buttons .btn{width:100%}
+      .screen{min-height:230px}.bar{gap:10px;padding:9px}.address{font-size:11px;padding-left:9px}
+      .search{font-size:12px;padding:9px 10px 9px 12px}.search span{width:25px;height:25px;flex:none}
+      .hero small{font-size:12px}.grid,.grid:not(.platforms),.release{grid-template-columns:1fr}
+      .release{gap:8px}section{margin:50px 0}h2{margin-bottom:20px}.tile{padding:19px}
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <symbol id="win" viewBox="0 0 24 24"><path d="M2 2h9.25v9.25H2zm10.75 0H22v9.25h-9.25zM2 12.75h9.25V22H2zm10.75 0H22V22h-9.25z"/></symbol>
+    <symbol id="droid" viewBox="0 0 24 24"><path d="M5.3 3.9a.57.57 0 0 1 .99-.57l2.15 3.72A12 12 0 0 1 12 6.5c1.24 0 2.44.19 3.56.55l2.15-3.72a.57.57 0 0 1 .99.57L16.63 7.5A11.8 11.8 0 0 1 23.8 18H.2a11.8 11.8 0 0 1 7.17-10.5zM6.5 12.3a1.05 1.05 0 1 0 .01 2.1 1.05 1.05 0 0 0-.01-2.1zm11 0a1.05 1.05 0 1 0 .01 2.1 1.05 1.05 0 0 0-.01-2.1z" fill-rule="evenodd"/></symbol>
+  </svg>
+  <header>
+    <a class="logo" href="#top" aria-label="VOID Browser home">VOID</a>
+    <nav aria-label="Main"><a href="#features">Features</a><a href="#download">Download</a><a href="#install">Install</a></nav>
+  </header>
+  <main id="top">
+    <div class="hero">
+      <div class="tag">VOID Browser</div>
+      <h1>Make the web<br>yours.</h1>
+      <p>Personalize your browser on Windows or try the lightweight Android preview on your phone.</p>
+      <div class="buttons">
+        <a class="btn" href="downloads/VOID-Setup.exe" download="VOID-Setup.exe"><svg aria-hidden="true"><use href="#win"/></svg>Download for Windows</a>
+        <a class="btn android" href="app-release.apk" download="app-release.apk"><svg aria-hidden="true"><use href="#droid"/></svg>Download for Android &amp; Samsung</a>
+      </div>
+      <small>Windows 0.6 · 64-bit &nbsp; / &nbsp; Android 0.7 preview · Android 9+</small>
+    </div>
+    <figure>
+      <div class="preview" aria-hidden="true">
+        <div class="bar">
+          <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M20.5 10a8.6 8.6 0 1 0-.7 6M20.5 4v6h-6"/></svg>
+          <div class="address">Search or enter a URL</div>
+          <svg viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 .95-5.1 5 1.3 7-6.2-3.4-6.2 3.4 1.3-7-5.1-5 7-.95Z"/></svg>
+        </div>
+        <div class="screen">
+          <div class="clock" id="clock">10:42</div>
+          <div id="date"></div>
+          <div class="search">Search the web or enter a URL<span>→</span></div>
+        </div>
+      </div>
+      <figcaption>VOID for Windows · New tab illustration</figcaption>
+    </figure>
+    <section id="features">
+      <h2>Inside the Windows browser</h2>
+      <div class="grid">
+        <div class="tile"><h3>Wallpaper Studio</h3><p>Use a photo, a looping video or an abstract background on new tabs.</p></div>
+        <div class="tile"><h3>Workspaces</h3><p>Keep school, games and coding tabs in separate groups.</p></div>
+        <div class="tile"><h3>Split screen</h3><p>Keep two pages open side by side in one window.</p></div>
+        <div class="tile"><h3>Command center</h3><p>Press Ctrl + K to find a browser command by name.</p></div>
+        <div class="tile"><h3>Private browsing</h3><p>Open a separate private session. Downloaded files stay on your device.</p></div>
+        <div class="tile"><h3>Custom themes</h3><p>Pick an accent color, font and panel finish.</p></div>
+      </div>
+    </section>
+    <section id="download">
+      <h2>Download VOID</h2>
+      <div class="grid platforms">
+        <div class="tile platform">
+          <span class="available">Windows · 0.6</span>
+          <h3>Windows 10 and 11</h3>
+          <p>For 64-bit PCs with .NET Framework 4.8 and Microsoft Edge WebView2 Runtime.</p>
+          <a class="btn" href="downloads/VOID-Setup.exe" download="VOID-Setup.exe"><svg aria-hidden="true"><use href="#win"/></svg>Download Windows installer (.exe)</a>
+          <small>This development installer is unsigned. Keep Windows security protections enabled.</small>
+        </div>
+        <div class="tile platform">
+          <span class="available">Android · 0.7 preview</span>
+          <h3>Android &amp; Samsung Galaxy</h3>
+          <p>For Android 9 or later. Try HTTPS browsing, Google search, multiple tabs, back and reload.</p>
+          <a class="btn android" href="app-release.apk" download="app-release.apk"><svg aria-hidden="true"><use href="#droid"/></svg>Download Android app (.apk)</a>
+          <small>Signed preview · 14.5 KB. This early version opens Google on new tabs. Desktop customization is Windows-only.</small>
+        </div>
+      </div>
+      <p class="note">iPhone, iPad and Mac versions are currently unavailable.</p>
+      <details>
+        <summary>Android file details and SHA-256 checksums</summary>
+        <p>Application ID <code>com.voidbrowser.app.vb7c42</code></p>
+        <p>APK file · 14,812 bytes <code>d7061295487a4176b490154a6e4fba859e5a7487626702ea8962618202556d88</code></p>
+        <p>Signing certificate <code>FC:5E:C2:FE:9B:45:12:81:0C:A9:8A:06:4C:C1:8A:C0:96:7A:BB:F0:5F:93:26:3B:28:BD:37:B5:6E:AA:8A:88</code></p>
+      </details>
+    </section>
+    <section id="install">
+      <h2>Installation</h2>
+      <div class="grid platforms">
+        <div class="tile">
+          <h3>Windows</h3>
+          <ol>
+            <li>Download <b>VOID-Setup.exe</b> on your PC.</li>
+            <li>Open the installer and follow the prompts.</li>
+            <li>Launch <b>VOID Browser</b> from the Start menu.</li>
+          </ol>
+        </div>
+        <div class="tile">
+          <h3>Android &amp; Samsung</h3>
+          <ol>
+            <li>Download <b>app-release.apk</b> on your Android device.</li>
+            <li>Open the file from Downloads and review the Android installation prompt.</li>
+            <li>If Android allows installation, tap <b>Install</b> and then <b>Open</b>. If it blocks the app, leave your protections in place.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section id="notes">
+      <h2>Release notes</h2>
+      <div class="release"><h3>Android 0.7</h3><p>The first mobile preview uses Android WebView. Use the address bar to search or enter a website, tap <b>+</b> to add a tab and tap <b>Tabs</b> to switch pages.</p></div>
+      <div class="release"><h3>Windows 0.6</h3><p>The Windows installer includes Wallpaper Studio, workspaces, split screen, custom themes, session recovery and the command center.</p></div>
+    </section>
+  </main>
+  <footer><span>VOID Browser · Independent development project</span><a href="#top">Back to top ↑</a></footer>
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+      document.getElementById('date').textContent = now.toLocaleDateString('en-US', {weekday:'long',month:'long',day:'numeric'});
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+  </script>
+</body>
+</html>
